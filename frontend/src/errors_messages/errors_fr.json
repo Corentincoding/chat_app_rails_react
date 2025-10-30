@@ -1,0 +1,13 @@
+{
+  "invalid_password": "Le mot de passe est incorrect.",
+  "user_not_found": "Aucun compte trouvé pour cet email.",
+  "email_not_verified": "Merci de vérifier votre adresse email.",
+  "account_disabled": "Ce compte a été désactivé.",
+
+  "email_already_taken": "Cet email est déjà utilisé.",
+  "weak_password": "Le mot de passe est trop faible.",
+  "invalid_email_format": "Le format de l'email est invalide.",
+  "missing_fields": "Veuillez remplir tous les champs.",
+
+  "unexpected_error": "Une erreur inattendue s'est produite. Merci de réessayer plus tard."
+}
