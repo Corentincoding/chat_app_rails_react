@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaHome, FaUser } from "react-icons/fa";
+import { FaHome, FaUser, FaCircle  } from "react-icons/fa";
 import { CiMenuBurger } from "react-icons/ci";
 import { useUserStore } from "../../store/UserStore";
+import { useUserOnlineStore } from "../../store/UsersOnlineStore";
+import { useNavigate } from "react-router-dom";
 
 type NavbarProps = {
   onMenuClick: () => void;
@@ -10,7 +12,17 @@ type NavbarProps = {
 
 export default function Navbar({ onMenuClick }: NavbarProps) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  const { user, logout } = useUserStore(); // récupération du user et de la fonction logout
+  const { user, logout } = useUserStore();
+  const { users } = useUserOnlineStore();
+  const currentUserOnline = users.find(u => u.id === user?.id)?.online;
+  const navigate = useNavigate();
+
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
 
   return (
     <nav className="custom-navbar fixed top-0 left-0 w-full text-white flex items-center justify-between px-4 py-3 z-50 shadow-md bg-blue-600">
@@ -31,6 +43,12 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
           className="hover:opacity-80"
         >
           <FaUser size={28} />
+          <FaCircle
+            size={10}
+            className={`absolute bottom-0 right-0 ${
+              currentUserOnline ? "text-green-500" : "text-gray-400"
+            }`}
+          />
         </button>
 
         {isUserMenuOpen && (
@@ -63,7 +81,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
                 </Link>
                 <button
                   onClick={() => {
-                    logout();
+                    handleLogout();
                     setIsUserMenuOpen(false);
                   }}
                   className="w-full text-left px-3 py-2 rounded hover:bg-gray-100"

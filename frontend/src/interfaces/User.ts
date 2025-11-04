@@ -3,6 +3,7 @@ export interface User {
   id: number;
   email: string;
   username: string;
+  online: boolean;
 }
 
 export interface LoginResponse {

@@ -1,11 +1,16 @@
 import { create } from "zustand";
-import type { User } from "../interfaces/User";
 import { decodeToken } from "../interfaces/IJwtPayload";
 import UserService from "../services/UserService";
 import api from "../services/api";
 
+interface userStore {
+  id: number;
+  email: string;
+  username: string;
+}
+
 interface AuthState {
-  user: User | null;
+  user: userStore | null;
   accessToken: string | null;
   isAuthenticated: boolean;
   setAuth: (accessToken: string) => void;
@@ -24,7 +29,7 @@ export const useUserStore = create<AuthState>((set) => ({
     const decoded = decodeToken(accessToken);
     if (!decoded) return;
 
-    const user: User = {
+    const user: userStore = {
       id: decoded.sub,
       email: decoded.email,
       username: decoded.username,
@@ -32,7 +37,6 @@ export const useUserStore = create<AuthState>((set) => ({
 
     set({ user, accessToken, isAuthenticated: true });
     sessionStorage.setItem("isAuthenticated", "true");
-    console.log("token", accessToken)
   },
 
   logout: () => {

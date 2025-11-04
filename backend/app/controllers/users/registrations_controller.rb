@@ -23,6 +23,14 @@ class Users::RegistrationsController < Devise::RegistrationsController
         same_site: :strict
       }
 
+      ActionCable.server.broadcast("presence_channel", {
+        user_id: user.id,
+        email: user.email,
+        username: user.username,
+        status: "online"
+      })
+
+
       render json: { accessToken: access_token }, status: :created
     else
       # on mappe les erreurs de validation en error_code

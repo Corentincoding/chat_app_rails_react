@@ -1,5 +1,4 @@
 import api from "./api";
-import { useUserStore } from "../store/UserStore";
 import axios from "axios";
 
 export interface Message {
@@ -30,18 +29,11 @@ export default class RoomService {
       return "Erreur inconnue";
     }
   };
-
+ 
   getGeneralChat  = async () : Promise<Room | string> => {
     try {
-      const token = useUserStore.getState();
-      console.log("token", token);
-
-      const response = await api.get<Room>("/chat/general", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-
-      })
+      const response = await api.get<Room>("/chat/general")
+      console.log("réponse du chat général", response.data)
       return response.data
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
@@ -55,13 +47,8 @@ export default class RoomService {
   // Envoyer un message
   sendMessage = async (roomId: number, content: string): Promise<Message | string> => {
     try {
-      const token = useUserStore.getState().accessToken;
       const payload = { message: { content } };
-      const response = await api.post<Message>(`/rooms/${roomId}/messages`, payload, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await api.post<Message>(`/rooms/${roomId}/messages`, payload);
       return response.data;
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {

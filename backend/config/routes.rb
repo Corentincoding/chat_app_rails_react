@@ -15,6 +15,15 @@ Rails.application.routes.draw do
     resources :messages, only: [:create]
   end
   get "/chat/general", to: "rooms#general_chat"
+  mount ActionCable.server => '/cable'
+
+  resources :users, only: [:index] do
+    collection do
+      get :online
+      get :offline
+    end
+  end
+
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
